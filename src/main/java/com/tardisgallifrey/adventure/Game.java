@@ -18,17 +18,37 @@ public class Game implements Serializable{
         private Player player;
         public Game(){
 
-                ThingList chest_inventory = new ThingList(  );
+                //  Add all game set up here
+                
+                ThingList empty_list = new ThingList(); //empty list for altar chest
+                ThingList win_list = new ThingList();     // win conditions
+                                                          
+                // win_list must be filled before adding to ContainerAltar
+                win_list.add( new Thing("dagger", " a lovely jewel encrusted dagger", true, true));
+                win_list.add( new Treasure( "ring", " a ring of great power", 600 ) );
+                win_list.add( new Treasure( "ruby", " a bright red ruby",  400 ) );
+                win_list.add( new Treasure("bow" , " a fine sturdy warrior bow", 300) );
+                win_list.add( new Treasure("quiver", " full of sharp pointy arrows", 100) );
+
+                ContainerAltar altar = new ContainerAltar("altar", " an odd kind of chest", empty_list, win_list, 5);
+
+                // Create all chests, sacks, etc.
+                ThingList chest_inventory = new ThingList( );
                 chest_inventory.add( new Thing( "key", " a small iron key; it opens something", true, true) );
                 chest_inventory.add( new Thing( "jacket", " a warm leather jacket", true, true ) ); 
+                chest_inventory.add( new Thing( "dagger", " a lovely jewel encrusted dagger", true, true ) ); 
                 ContainerThing chestWood = new ContainerThing( "chest", " a wooden chest", chest_inventory, false, false, true, false);
-                map = new ArrayList<>();
+
+                // Create rooms
                 ThingList forestList = new ThingList();
                 ThingList trollList = new ThingList();
                 ThingList caveList = new ThingList();
                 ThingList dungeonList = new ThingList();
+
+                // Populate room ThingLists with Things/Treasures/Chests
                 dungeonList.add(new Treasure("ring", " a ring of great power", 600));
                 dungeonList.add(new Thing("wombat", " a cuddly, furry wombat in the corner squeaking to itself", false, true));
+                dungeonList.add( altar );       //  altar added to dungeon
 
                 forestList.add(new Treasure("sword", " a decent short sword", 300));
                 forestList.add(new Treasure("bow" , " a fine sturdy warrior bow", 300));
@@ -43,6 +63,7 @@ public class Game implements Serializable{
                 caveList.add(new Treasure("diamond", " a very precious carved diamond", 10000));
 
                 // Build map of world
+                map = new ArrayList<>();
                 map.add(new Room("the Forest", "a leafy woodland",
                                         Direction.NOEXIT, 
                                         Direction.NOEXIT,
@@ -77,14 +98,14 @@ public class Game implements Serializable{
                 map.get(2).addExit(Direction.EAST, map.get(3));
                 map.get(3).addExit(Direction.WEST, map.get(2));
 
-
+                // Create player
                 ThingList playerBag = new ThingList();
                 player = new Player("Dave", 
                                 " a loveable sort", 
                                 map.get(0), 
                                 playerBag);
 
-        }
+        } // End of all game setup
 
 
 
@@ -205,10 +226,20 @@ public class Game implements Serializable{
                                 if( !command.noun2( ).isBlank( )  && player.isThingHere( command.noun2( ) ) ){
                                         for( Thing thing : player.getLocation( ).getThings( ) ){
                                                 if( thing.getName( ).equals( command.noun2( ) ) ){
-                                                        ContainerThing container = ( ContainerThing ) thing;
-                                                        if( container.isOpen( ) ){ 
-                                                                msg = player.putObjInto( command, container.getThingList( ) );
-                                                        }
+                                                        if( thing instanceof ContainerAltar ){ 
+                                                                ContainerAltar altar = ( ContainerAltar ) thing;
+                                                                if( altar != null && altar.isOpen( ) ){ 
+                                                                        msg = isGameOverYet( altar, command );
+                                                                }
+                                                                
+                                                        } else if( thing instanceof ContainerThing ){
+                                                                ContainerThing container = ( ContainerThing ) thing; 
+                                                                if( container != null && container.isOpen( ) ){ 
+                                                                        msg = player.putObjInto( command, container.getThingList( ) );
+                                                                } else {
+                                                                        msg = "You can't put something into here if it is closed.";
+                                                                } 
+                                                        } 
                                                 }
                                         }
 
@@ -223,6 +254,15 @@ public class Game implements Serializable{
                         }
                }
                return msg;
+       }
+
+       private String isGameOverYet( ContainerAltar altar, CmdObj command ){
+                String msg = "";
+
+                if( player.isThinginInventory( command.noun2( ) ) ){
+                       msg = player.putObjInAltar( command, altar ); 
+                }
+                return msg;
        }
 
 

@@ -66,6 +66,8 @@ public class Parser{
                 vocab.put( "key", WT.NOUN );
                 vocab.put( "shirt", WT.NOUN ); 
                 vocab.put( "jacket", WT.NOUN ); 
+                vocab.put( "altar", WT.NOUN );
+                vocab.put( "dagger", WT.NOUN ); 
 
 
         }

@@ -95,6 +95,11 @@ public class Player extends Thing {
                String retStr = "";
                Thing t = this.getLocation().getThings().thisObj( command.noun1( ) );
 
+                 // 1. Check if the object was actually found first!
+                if ( t == null ) {
+                        return "You don't see a \"" + command.noun1() + "\" here.\n";
+                }
+
                if( t instanceof ContainerThing ){
                         ContainerThing container = ( ContainerThing ) t;
                         if( container.isOpenable( )  ){
@@ -188,6 +193,11 @@ public class Player extends Thing {
                 return retStr;
  
 
+       }
+
+       public String putObjInAltar( CmdObj command, ContainerAltar altar  ){
+
+               return "You lose";
        }
 
        private void transferObj( Thing t, ThingList  fromList, ThingList  toList ) {

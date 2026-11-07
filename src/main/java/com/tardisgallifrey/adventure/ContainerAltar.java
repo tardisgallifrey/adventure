@@ -53,5 +53,24 @@ public class ContainerAltar extends ContainerThing {
                 }
         }
 
+        public boolean checkWin( ){
+
+                int count = 0;
+                boolean retValue = false;
+
+                for( int i = 0; i < this.getThingList().size( ); i ++ ){
+                        if( this.getThingList( ).get( i ).equals( winningList.get( i ) ) ){
+                                count++;
+                        }
+                }
+
+                if( this.getThingList( ).size( ) == count && winningList.size( ) == count ){
+                        retValue = true;
+                }
+
+                return retValue;
+        }
+
+
         
 }

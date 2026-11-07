@@ -320,8 +320,29 @@ public class AdventureTests{
                 altar.addAltarItem( new Thing( "axe", "hefty axe", true, true ) );
         }
 
+        @Test
+        void testWinningConditionMethod( ){ 
+                ThingList emptyList = new ThingList( );
+                ThingList winList = new ThingList( );
+                int requiredSize = 5;
+
+                winList.add( new Thing( "diamond", "a shiny diamond", true, true) );
+                winList.add( new Thing( "ruby", "a large red ruby", true, true ) );
+                winList.add( new Thing( "egg", " a hen fruit", true, true ) );
+                winList.add( new Thing( "bejeweled sword", " a sword with jewels", true, true ) );
+                winList.add( new Thing( "silver goblet", " a fine goblet", true, true ) ); 
 
 
+                 ContainerAltar altar = new ContainerAltar("altar", "an ancient altar",
+                                emptyList, winList, requiredSize);
 
+                 altar.addAltarItem( new Thing( "diamond", "a shiny diamond", true, true ) );
+                 altar.addAltarItem( new Thing( "ruby", "a large red ruby", true, true ) );
+                 altar.addAltarItem( new Thing( "egg", " a hen fruit", true, true ) );
+                 altar.addAltarItem( new Thing( "bejeweled sword", " a sword with jewels", true, true ) ); 
+                 altar.addAltarItem( new Thing(  "silver goblet", " a fine goblet", true, true ) ); 
+
+                assertTrue( altar.checkWin( ) ); 
+        }
 
 }
