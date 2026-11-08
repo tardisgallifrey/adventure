@@ -59,7 +59,7 @@ public class ContainerThing extends ThingHolder {
                         }
 
                 } else {
-                        s.append("\nThe " + this.getName(  ) + "is empty.\n" );
+                        s.append("\nThe " + this.getName(  ) + " is empty.\n" );
                 }
                 return s.toString();
         }

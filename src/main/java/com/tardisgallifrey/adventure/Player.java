@@ -196,8 +196,31 @@ public class Player extends Thing {
        }
 
        public String putObjInAltar( CmdObj command, ContainerAltar altar  ){
+               String retStr = "";
 
-               return "You lose";
+               if( command.noun1( ).equals("") ){
+                       return retStr = "nameless object"; // if no object specified
+               }
+
+               if( altar == null ) {
+                       retStr = "Nothing to put " + command.noun1( ) + " inside.\n";
+                       return retStr;   //  Must break early if tl is null
+               }
+
+
+               if( altar != null && this.isThingHere( command.noun1( ) ) ){
+                        Thing thing = this.bagOfHolding.thisObj( command.noun1( ) ); 
+                        if( altar.addAltarItem( thing ) ){
+                                this.bagOfHolding.remove( thing ); 
+                                retStr = command.noun1( ) + " put into " + command.noun2( ) +"\n";
+                        } else {
+                                retStr = command.noun1( ) + " not put into " + command.noun2( ) + "\n Can't hold more items.\n";  
+                        }
+                } else {
+                        retStr = command.noun1( ) + " cannot be put there.\nOr, you didn't say what to put object into.\n";
+                }
+        
+                return retStr;
        }
 
        private void transferObj( Thing t, ThingList  fromList, ThingList  toList ) {

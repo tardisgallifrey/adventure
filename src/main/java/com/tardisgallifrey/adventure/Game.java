@@ -7,6 +7,8 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+
 import com.tardisgallifrey.adventure.utils.Direction;
 import com.tardisgallifrey.adventure.utils.CmdObj;
 import com.tardisgallifrey.adventure.utils.Parser;
@@ -258,9 +260,15 @@ public class Game implements Serializable{
 
        private String isGameOverYet( ContainerAltar altar, CmdObj command ){
                 String msg = "";
+                boolean altarNotNull = Objects.nonNull( altar ); 
+                boolean isAltarHere = player.isThingHere( altar.getName( ) );
+                boolean isAltarOpen = altar.isOpen( );
+                boolean isThingHere = player.isThinginInventory( command.noun1( ) );
 
-                if( player.isThinginInventory( command.noun2( ) ) ){
+                if( altarNotNull && isAltarHere && isAltarOpen && isThingHere ){
                        msg = player.putObjInAltar( command, altar ); 
+                } else {
+                        msg = "Nothing happened.\n";
                 }
                 return msg;
        }
