@@ -50,13 +50,10 @@
     -- added closeObject( ) method, test, and action in Game.
     -- began construction of ContainerAltar class
     -- added tests to validate ContainerAltar constructor
-      
-
-
-
-
-
-    
-
-
+12/24/26
+    -- changed how to add things to altar to avoid confusion
+    -- difference in writing one Thing produced a non-winnable game
+    -- added quest in Main
+    -- rewrote README
+    -- tagged to V1.012/24/26
  
