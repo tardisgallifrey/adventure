@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.tardisgallifrey.adventure.utils.*;
 
 public class AdventureTests{
-
  
         @Test
         void testThingIsNotNull( ) {

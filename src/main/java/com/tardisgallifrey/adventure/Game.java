@@ -25,12 +25,23 @@ public class Game implements Serializable{
                 ThingList empty_list = new ThingList(); //empty list for altar chest
                 ThingList win_list = new ThingList();     // win conditions
                                                           
+                // To avoid making slight mistakes, create all the altar items
+                // separately and then add their names to the rooms and chests
+                // as well as the win_list
+
+                Thing thing1 = new Thing("dagger", " a lovely jewel encrusted dagger", true, true); 
+                Treasure thing2 = new Treasure( "ring", " a ring of great power", 600 );
+                Treasure thing3 = new Treasure( "ruby", " a fine bright gem", 400 );
+                Thing thing4 = new Thing( "bow", " a fine sturdy warrior bow", true, true ); 
+                Thing thing5 = new Thing( "quiver", " full of sharp pointy arrows", true, true ); 
+
+                                                          
                 // win_list must be filled before adding to ContainerAltar
-                win_list.add( new Thing("dagger", " a lovely jewel encrusted dagger", true, true));
-                win_list.add( new Treasure( "ring", " a ring of great power", 600 ) );
-                win_list.add( new Treasure( "ruby", " a bright red ruby",  400 ) );
-                win_list.add( new Treasure("bow" , " a fine sturdy warrior bow", 300) );
-                win_list.add( new Treasure("quiver", " full of sharp pointy arrows", 100) );
+                win_list.add( thing1 );
+                win_list.add( thing2 );
+                win_list.add( thing3 );
+                win_list.add( thing4 );
+                win_list.add( thing5 );
 
                 ContainerAltar altar = new ContainerAltar("altar", " an odd kind of chest", empty_list, win_list, 5);
 
@@ -38,7 +49,7 @@ public class Game implements Serializable{
                 ThingList chest_inventory = new ThingList( );
                 chest_inventory.add( new Thing( "key", " a small iron key; it opens something", true, true) );
                 chest_inventory.add( new Thing( "jacket", " a warm leather jacket", true, true ) ); 
-                chest_inventory.add( new Thing( "dagger", " a lovely jewel encrusted dagger", true, true ) ); 
+                chest_inventory.add( thing1 );  // win list item
                 ContainerThing chestWood = new ContainerThing( "chest", " a wooden chest", chest_inventory, false, false, true, false);
 
                 // Create rooms
@@ -48,16 +59,16 @@ public class Game implements Serializable{
                 ThingList dungeonList = new ThingList();
 
                 // Populate room ThingLists with Things/Treasures/Chests
-                dungeonList.add(new Treasure("ring", " a ring of great power", 600));
+                dungeonList.add(thing2);  // win list item
                 dungeonList.add(new Thing("wombat", " a cuddly, furry wombat in the corner squeaking to itself", false, true));
                 dungeonList.add( altar );       //  altar added to dungeon
 
                 forestList.add(new Treasure("sword", " a decent short sword", 300));
-                forestList.add(new Treasure("bow" , " a fine sturdy warrior bow", 300));
-                forestList.add(new Treasure("quiver", " full of sharp pointy arrows", 100));
+                forestList.add(thing4);  // win list item
+                forestList.add(thing5);  // win list item
 
                 trollList.add(new Treasure("armor", " a suit of worthy chain mail armor", 1100));
-                trollList.add(new Treasure("ruby", " a fine bright red gem", 400));
+                trollList.add(thing3);  // win list item
                 trollList.add( chestWood ); 
 
                 caveList.add(new Treasure("helm", " a heavy lidded helm", 980));
@@ -267,6 +278,12 @@ public class Game implements Serializable{
 
                 if( altarNotNull && isAltarHere && isAltarOpen && isThingHere ){
                        msg = player.putObjInAltar( command, altar ); 
+                       
+                       if( altar.checkWin( )  == true  ){
+                               msg = "You have completed your quest. Hurray!";
+                        } else {
+                                System.out.println("You have not completed your quest.  Keep trying.");
+                        }
                 } else {
                         msg = "Nothing happened.\n";
                 }

@@ -8,19 +8,21 @@
 
 I am working through how to build text-games in Java.  I am using Huw Collingbourne's book, "The Little Book of Adventure Game Programming in Java" as my guide.  This is Huw's program from the book, as I build it.  I am making some minor changes as I go on to fit how I think it should work.
 
-Right now, the player can move from room to room and back.  I added a `HashMap<Direction, Room>` to the `Room` class so that movement can occur in a direction and know which room is on the other side.  This allows movement towards a goal and back from the goal, or even sidequest moves.
+This is not a complete game.  Though, it is playable upon installation.  This is a **text adventure game engine**.  You can use it to create text adventure games in the style of PAWN or Zork.
 
-Completed Treasures and the Bag of Holding ( inventory ).
+To utilize the game, you have to describe at the beginniing of the `Game` class the following items:
 
-Completed simple save and load game feature.
+* The win list to complete the class.  It is best to create the individual `Thing` or `Treasure` as a named variable.  
+* Create rooms with exits.  Connecting exits will help create the `Map` at the end of initialization.
+* Populate the rooms with `Thing`s and `Treasure`s to find.  
 
-Completed simple hint feature.
-
-Completed take, move, features.
-
-Finished book, major architecture change ongoing.
+Study the first part of the `Game` class to get a better idea of how to initialize your game.
 
 For **Installation and Game Play** help see the **TLDR** entry below.
+
+## Update for December 2026
+
+The game engine is now at Version 1.0.  It is essentially complete.  Many features could be added, but not right now.  The engine contains four rooms in a map, various items, things, and treasures.  Some of these are in chests.  There is a quest and a way to complete the quest.
 
 ##  Update for August 2026 
 
@@ -94,6 +96,14 @@ There are only four rooms and a limited number of items at the moment.  You can 
 * save
 * load
 * check
+* put
+* take from
+* look around
+* go west
+* check inventory
 
 Combine the commands ( verbs ) with nouns that you can see or know ( south, north, key, sword ) and see where you can go.
+
+## Tests
+There are tests so that if you extend the engine, it will help you know that you are staying true to the design.  If you alter the design, you might need to change the tests.
 

@@ -12,6 +12,14 @@ public class Main {
                 String input;
                 String output;
 
+                String quest = """
+                        This is your quest.  You are looking for something
+                        very special.  It requires that you find things
+                        along the way to complete and fill the very special
+                        thing.  Be careful on adding what you find.  Skill and
+                        order are important.
+                        """;
+
                 Game game = new Game();
 
                 in = new BufferedReader(new InputStreamReader(System.in));
@@ -19,6 +27,8 @@ public class Main {
                 clearScreen();
 
                 System.out.println("Welcome to the Adventure");
+
+                System.out.println(quest);
 
                 do{
                         System.out.print(" >  ");
